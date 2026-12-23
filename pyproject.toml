@@ -27,6 +27,7 @@ dev = [
     "pytest-cov>=7.1",
     "ruff>=0.17",
 ]
+licenses = ["pip-licenses>=6"]
 
 [build-system]
 requires = ["hatchling>=1.27"]
