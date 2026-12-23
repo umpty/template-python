@@ -4,11 +4,14 @@
 
 Starting point for umpty Python projects.
 
-## Install
+## Install and update
 
 ```sh
-uv add template-python
+uv tool install template-python
+uv tool upgrade template-python
 ```
+
+As a library: `uv add template-python`.
 
 ## Usage
 
