@@ -26,8 +26,6 @@ jobs:
       - run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: latest-known
-          require-checksums: true
           enable-cache: false
       - run: test "v$(uv version --short)" = "$GITHUB_REF_NAME"
       - run: make build
@@ -77,8 +75,6 @@ jobs:
           merge-multiple: true
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: latest-known
-          require-checksums: true
           enable-cache: false
           ignore-empty-workdir: true
       - run: uv publish dist/*
