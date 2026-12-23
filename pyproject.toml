@@ -30,11 +30,8 @@ dev = [
 licenses = ["pip-licenses>=6"]
 
 [build-system]
-requires = ["hatchling>=1.27"]
-build-backend = "hatchling.build"
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/template_python"]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
 
 [tool.uv]
 required-version = ">=0.14.0"
