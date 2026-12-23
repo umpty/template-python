@@ -1,6 +1,6 @@
 COVERAGE ?= 90
 
-.PHONY: check setup fmt lint test audit lock build
+.PHONY: check setup fmt lint test audit lock build sbom
 
 check: lint test audit
 
@@ -29,5 +29,9 @@ lock:
 build:
 	rm -rf dist
 	uv build --no-sources
+
+sbom:
+	mkdir -p dist
+	uv export --format cyclonedx1.5 --no-dev --locked --output-file dist/template-python.cdx.json
 
 -include project.mk

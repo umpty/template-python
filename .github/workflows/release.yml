@@ -29,6 +29,7 @@ jobs:
           enable-cache: false
       - run: test "v$(uv version --short)" = "$GITHUB_REF_NAME"
       - run: make build
+      - run: make sbom
       - run: rm -f dist/.gitignore
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -77,4 +78,4 @@ jobs:
         with:
           enable-cache: false
           ignore-empty-workdir: true
-      - run: uv publish dist/*
+      - run: uv publish dist/*.whl dist/*.tar.gz
