@@ -1,0 +1,12 @@
+[pytest]
+minversion = "9.0"
+strict = true
+testpaths = ["tests"]
+addopts = [
+    "-q",
+    "--import-mode=importlib",
+    "--cov=template_python",
+    "--cov-branch",
+    "--cov-report=term-missing:skip-covered",
+]
+filterwarnings = ["error"]

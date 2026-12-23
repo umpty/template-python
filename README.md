@@ -12,6 +12,10 @@ uv add template-python
 
 ## Usage
 
+```sh
+template-python world
+```
+
 ```python
 from template_python import greet
 

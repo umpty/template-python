@@ -10,6 +10,6 @@ runs everything CI runs: lint, tests with coverage, dependency audit. `make fmt`
 
 ## Requirements
 
-- [uv](https://docs.astral.sh/uv/)
+- [uv](https://docs.astral.sh/uv/) 0.14 or newer
 - make
 - `make setup` installs the rest

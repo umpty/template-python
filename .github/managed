@@ -1,8 +1,12 @@
+.coveragerc
 .editorconfig
 .github/dependabot.yml
 .github/managed
 .github/workflows/ci.yml
 .github/workflows/release.yml
-CONTRIBUTING.md
+.python-version
 LICENSE
 Makefile
+mypy.ini
+pytest.toml
+ruff.toml
