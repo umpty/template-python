@@ -21,11 +21,10 @@ greet("world")
 ## Development
 
 ```sh
-uv sync
-uv run ruff check
-uv run ruff format
-uv run pytest
+make check
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
