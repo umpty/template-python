@@ -1,0 +1,8 @@
+.editorconfig
+.github/dependabot.yml
+.github/managed
+.github/workflows/ci.yml
+.github/workflows/release.yml
+CONTRIBUTING.md
+LICENSE
+Makefile

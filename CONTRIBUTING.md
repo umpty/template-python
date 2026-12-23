@@ -12,3 +12,4 @@ runs everything CI runs: lint, tests with coverage, dependency audit. `make fmt`
 
 - [uv](https://docs.astral.sh/uv/)
 - make
+- `make setup` installs the rest

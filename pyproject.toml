@@ -9,6 +9,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "deptry>=0.20",
     "mypy>=1.13",
     "pip-audit>=2.7",
     "pytest>=8",
