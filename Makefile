@@ -23,7 +23,7 @@ test:
 
 audit:
 	uv run pip-audit --skip-editable
-	set -o pipefail; uv run --isolated --no-dev --group licenses pip-licenses --from=mixed --format=json --ignore-packages template-python | jq -f .github/installed.jq | jq -f .github/licenses.jq
+	set -o pipefail; uv run --isolated --no-dev --group licenses pip-licenses --from=all --format=json --ignore-packages template-python | jq -f .github/installed.jq | jq -f .github/licenses.jq
 
 lock:
 	uv lock
