@@ -10,6 +10,8 @@ CLOSED_PIPE = errno.EINVAL if sys.platform == "win32" else errno.EPIPE
 
 
 def main() -> int:
+    if sys.stdout is None:
+        return 1
     parser = argparse.ArgumentParser(
         prog="template-python",
         allow_abbrev=False,
