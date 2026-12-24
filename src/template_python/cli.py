@@ -6,17 +6,20 @@ from importlib.metadata import version
 
 from template_python import greet
 
+PROGRAM = "template-python"
 CLOSED_PIPE = errno.EINVAL if sys.platform == "win32" else errno.EPIPE
 
 
 def main() -> int:
+    if sys.stdout is None:
+        sys.exit(f"{PROGRAM}: there is no standard output")
     parser = argparse.ArgumentParser(
-        prog="template-python",
+        prog=PROGRAM,
         allow_abbrev=False,
-        epilog="exit codes: 0 done, 1 failed, 2 wrong usage. example: template-python world",
+        epilog="exit codes: 0 done, 1 failed, 2 wrong usage. example: %(prog)s world",
     )
     parser.add_argument("name", nargs="?", default="world", help="who to greet")
-    parser.add_argument("--version", action="version", version=version("template-python"))
+    parser.add_argument("--version", action="version", version=version(PROGRAM))
     try:
         try:
             name: str = parser.parse_args().name
@@ -26,6 +29,6 @@ def main() -> int:
     except OSError as error:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         if error.errno != CLOSED_PIPE:
-            sys.stderr.write(f"template-python: {error.strerror}\n")
+            sys.stderr.write(f"{PROGRAM}: {error.strerror}\n")
             return 1
     return 0

@@ -4,6 +4,8 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
+import pytest
+
 SCRIPT = Path(sys.executable).with_name("template-python")
 
 
@@ -50,3 +52,10 @@ def test_reports_output_that_cannot_be_written() -> None:
         )
     assert result.returncode == 1
     assert result.stderr.startswith("template-python: ")
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="there is no shell that closes it")
+def test_fails_without_output() -> None:
+    result = subprocess.run(["/bin/sh", "-c", '"$0" >&-', SCRIPT], check=False, capture_output=True)
+    assert result.returncode == 1
+    assert result.stderr.endswith(b": there is no standard output\n")
