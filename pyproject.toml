@@ -1,6 +1,6 @@
 [project]
 name = "template-python"
-version = "0.1.2"
+version = "0.1.3"
 description = "Starting point for umpty Python projects"
 readme = "README.md"
 license = "MIT"
