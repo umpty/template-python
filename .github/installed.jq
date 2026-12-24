@@ -1,3 +1,6 @@
+def spdx:
+  "(0BSD|ISC|MIT|MIT-0|MIT-CMU|Zlib|CNRI-Python|[A-Z][A-Za-z]*(-[A-Za-z]+)*-[0-9][0-9.]*(-[A-Za-z0-9]+)*)" as $id
+  | test("^[(]*\($id)[)]*( (AND|OR|WITH) [(]*(\($id)|[A-Za-z]+-exception)[)]*)*$");
 {
   "3-Clause BSD License": "BSD-3-Clause",
   "Apache 2.0": "Apache-2.0",
@@ -23,7 +26,7 @@
     if ."License-Expression" != "UNKNOWN" then [{expression: ."License-Expression"}]
     else
       [."License-Classifier", ."License-Metadata"] | map(select(. != "UNKNOWN")) | (first // "UNKNOWN") | split("; ")
-      | map(. as $text | (if any($names[]; . == $text) then $text else $names[$text] end) as $known
+      | map(. as $text | (if $text | spdx then $text else $names[$text] end) as $known
           | if $known then {expression: $known} else {license: {name: $text}} end)
     end;
 {components: [.[] | {name: .Name, version: .Version, purl: .Name, licenses: stated}]}
