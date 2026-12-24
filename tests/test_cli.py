@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,3 +16,22 @@ def test_prints_greeting() -> None:
 
 def test_greets_given_name() -> None:
     assert run("umpty") == "hello, umpty\n"
+
+
+def test_stops_quietly_when_output_is_closed() -> None:
+    reader, writer = os.pipe()
+    os.close(reader)
+    try:
+        result = subprocess.run([SCRIPT], check=False, stdout=writer, stderr=subprocess.PIPE)
+    finally:
+        os.close(writer)
+    assert (result.returncode, result.stderr) == (0, b"")
+
+
+def test_reports_output_that_cannot_be_written() -> None:
+    with Path(os.devnull).open("rb") as read_only:
+        result = subprocess.run(
+            [SCRIPT], check=False, stdout=read_only, stderr=subprocess.PIPE, text=True
+        )
+    assert result.returncode == 1
+    assert result.stderr.startswith("template-python: ")
