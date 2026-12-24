@@ -57,4 +57,5 @@ def test_reports_output_that_cannot_be_written() -> None:
 @pytest.mark.skipif(sys.platform == "win32", reason="there is no shell that closes it")
 def test_fails_without_output() -> None:
     result = subprocess.run(["/bin/sh", "-c", '"$0" >&-', SCRIPT], check=False, capture_output=True)
-    assert (result.returncode, result.stderr) == (1, b"")
+    assert result.returncode == 1
+    assert result.stderr.endswith(b": there is no standard output\n")
