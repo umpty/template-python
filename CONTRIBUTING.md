@@ -11,5 +11,5 @@ runs the lint, tests and audit of CI. `make fmt` formats. A change is ready when
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/) 0.14 or newer
-- make
+- make and jq
 - `make setup` installs the rest

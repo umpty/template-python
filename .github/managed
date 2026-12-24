@@ -2,6 +2,8 @@
 .editorconfig
 .gitattributes
 .github/dependabot.yml
+.github/installed.jq
+.github/licenses.jq
 .github/managed
 .github/workflows/ci.yml
 .github/workflows/release.yml
