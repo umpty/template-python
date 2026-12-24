@@ -7,11 +7,11 @@ Starting point for umpty Python projects.
 ## Install and update
 
 ```sh
-uv tool install template-python
+uv tool install git+https://github.com/umpty/template-python@release
 uv tool upgrade template-python
 ```
 
-As a library: `uv add template-python`.
+As a library: `uv add git+https://github.com/umpty/template-python --branch release`, and `uv lock --upgrade-package template-python` to update.
 
 ## Usage
 

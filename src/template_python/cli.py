@@ -1,6 +1,8 @@
+import argparse
 import errno
 import os
 import sys
+from importlib.metadata import version
 
 from template_python import greet
 
@@ -8,10 +10,19 @@ CLOSED_PIPE = errno.EINVAL if sys.platform == "win32" else errno.EPIPE
 
 
 def main() -> int:
-    name = sys.argv[1] if len(sys.argv) > 1 else "world"
+    parser = argparse.ArgumentParser(
+        prog="template-python",
+        allow_abbrev=False,
+        epilog="exit codes: 0 done, 1 failed, 2 wrong usage. example: template-python world",
+    )
+    parser.add_argument("name", nargs="?", default="world", help="who to greet")
+    parser.add_argument("--version", action="version", version=version("template-python"))
     try:
-        sys.stdout.write(f"{greet(name)}\n")
-        sys.stdout.flush()
+        try:
+            name: str = parser.parse_args().name
+            sys.stdout.write(f"{greet(name)}\n")
+        finally:
+            sys.stdout.flush()
     except OSError as error:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         if error.errno != CLOSED_PIPE:

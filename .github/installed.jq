@@ -1,5 +1,5 @@
 def spdx:
-  "(0BSD|ISC|MIT|MIT-0|MIT-CMU|Zlib|CNRI-Python|[A-Z][A-Za-z]*(-[A-Za-z]+)*-[0-9][0-9.]*(-[A-Za-z0-9]+)*)" as $id
+  "(Unlicense|WTFPL|[Pp]roprietary|0BSD|ISC|MIT|MIT-0|MIT-CMU|Zlib|CNRI-Python|[A-Z][A-Za-z]*(-[A-Za-z]+)*-[0-9][0-9.]*[+]?(-[A-Za-z0-9]+)*)" as $id
   | test("^[(]*\($id)[)]*( (AND|OR|WITH) [(]*(\($id)|[A-Za-z]+-exception)[)]*)*$");
 {
   "3-Clause BSD License": "BSD-3-Clause",
