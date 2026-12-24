@@ -1,7 +1,10 @@
+import errno
 import os
 import sys
 
 from template_python import greet
+
+CLOSED_PIPE = errno.EINVAL if sys.platform == "win32" else errno.EPIPE
 
 
 def main() -> int:
@@ -9,6 +12,8 @@ def main() -> int:
     try:
         sys.stdout.write(f"{greet(name)}\n")
         sys.stdout.flush()
-    except BrokenPipeError:
+    except OSError as error:
+        if error.errno != CLOSED_PIPE:
+            raise
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     return 0
