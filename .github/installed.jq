@@ -19,4 +19,11 @@
   "Zero-Clause BSD (0BSD)": "0BSD",
   "zlib/libpng License": "Zlib"
 } as $names
-| {components: [.[] | {name: .Name, version: .Version, purl: .Name, licenses: ([."License-Expression", ."License-Classifier", ."License-Metadata"] | map(select(. != "UNKNOWN")) | (first // "UNKNOWN") | split("; ") | map({expression: ($names[.] // .)}))}]}
+| def stated:
+    if ."License-Expression" != "UNKNOWN" then [{expression: ."License-Expression"}]
+    else
+      [."License-Classifier", ."License-Metadata"] | map(select(. != "UNKNOWN")) | (first // "UNKNOWN") | split("; ")
+      | map(. as $text | (if any($names[]; . == $text) then $text else $names[$text] end) as $known
+          | if $known then {expression: $known} else {license: {name: $text}} end)
+    end;
+{components: [.[] | {name: .Name, version: .Version, purl: .Name, licenses: stated}]}

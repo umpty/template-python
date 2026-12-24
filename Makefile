@@ -1,6 +1,6 @@
 COVERAGE ?= 90
 SHELL := bash
-recorded = jq --argjson recorded "$$(cat .github/licenses.json 2> /dev/null || echo '{}')" -f .github/recorded.jq
+recorded = jq --argjson recorded "$$(cat .github/licenses.json 2> /dev/null || echo '{}')" --argjson locked "$$(uv export --quiet --format cyclonedx1.5 --no-dev | jq '[.components[]? | "\(.name)@\(.version)"]')" -f .github/recorded.jq
 
 .PHONY: check setup fmt lint test audit lock build sbom
 
