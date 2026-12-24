@@ -18,9 +18,6 @@ def test_greets_given_name() -> None:
     assert run("umpty") == "hello, umpty\n"
 
 
-@pytest.mark.skipif(
-    sys.platform == "win32", reason="Windows reports a closed pipe as another error"
-)
 def test_stops_quietly_when_output_is_closed() -> None:
     reader, writer = os.pipe()
     os.close(reader)
